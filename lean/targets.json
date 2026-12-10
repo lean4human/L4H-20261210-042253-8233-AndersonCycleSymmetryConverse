@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042253-8233-AndersonCycleSymmetryConverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $L>2$, let $\\Delta$ be the graph Laplacian of the cycle on $\\mathbb Z/L\\mathbb Z$. Let $v\\colon\\mathbb Z/L\\mathbb Z\\to\\{-1,1\\}$, write $V=\\operatorname{diag}(v)$, and set $H_t=\\Delta+tV$ for $t\\in\\mathbb R$.\n\nCall $V$ bad if, for every real $t$, the matrix $H_t$ has a repeated eigenvalue or has a nonzero eigenvector with a zero coordinate.\n\nDoes every bad $V$ admit a real orthogonal matrix $O$ with $O\\ne I$ and $O\\ne -I$ such that $O\\Delta=\\Delta O$ and $OV=VO$?",
+          "title": "Lindblad–Guerrero’s symmetry converse for binary Anderson potentials on cycles",
+          "value": "The proposed implication would make a shared orthogonal symmetry necessary for persistent spectral failure on binary cycles of every length. The paper proves a reflection characterization on prime cycles."
+        },
+        "zh": {
+          "statement": "对每个整数 $L>2$，令 $\\Delta$ 为顶点集 $\\mathbb Z/L\\mathbb Z$ 上环图的图拉普拉斯矩阵。取势函数 $v\\colon\\mathbb Z/L\\mathbb Z\\to\\{-1,1\\}$，记 $V=\\operatorname{diag}(v)$，并对 $t\\in\\mathbb R$ 定义 $H_t=\\Delta+tV$。\n\n若对每个实数 $t$，矩阵 $H_t$ 都有重特征值或存在至少一个坐标为零的非零特征向量，则称 $V$ 为坏势。\n\n每个坏势 $V$ 是否都存在一个实正交矩阵 $O$，满足 $O\\ne I$、$O\\ne -I$、$O\\Delta=\\Delta O$ 和 $OV=VO$？",
+          "title": "Lindblad–Guerrero 关于环图上二值 Anderson 势的对称性逆命题",
+          "value": "该逆命题询问，对任意长度环图上的二值势，共享正交对称性是否为谱条件始终无法同时满足的必要条件。原论文对素数长度的环图给出了反射对称性的刻画。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oluyinka Lindblad",
+          "Ezra Guerrero"
+        ],
+        "locator": "§1.1, p. 3, second sentence of the first paragraph after Theorem 1.3. Restated in §4, p. 8, paragraph after the proof of Theorem 1.3, as the converse of Lemma 3.2.",
+        "path": "README.md",
+        "prior_credit": "Lindblad and Guerrero prove sufficient symmetry conditions in Lemma 3.2 and characterize bad binary potentials on prime cycles in Proposition 4.1. They leave the general converse open in v1. TrureTuring refutes the binary cycle implication with the potential $(1,1,1,1,-1,1,-1,-1)$ on the eight-cycle in D5.S3.Combinatorics.Graph.AndersonSymmetryConverseRefutation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "7bda57f630ecc90d70e5ecd015297ae18c964e97",
+        "sha256": "6e218aea42f5735691a7a77111dc06011166d2f8532636b06ca69c7556e1284f"
+      },
+      "state": "preparing",
+      "target_digest": "e43ffe30499b4b4666a62dc879e236f1a57a0dc7b030399ea033416c9b505d42"
+    }
+  }
 }
