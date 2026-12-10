@@ -24,6 +24,30 @@
           "value": "该逆命题询问，对任意长度环图上的二值势，共享正交对称性是否为谱条件始终无法同时满足的必要条件。原论文对素数长度的环图给出了反射对称性的刻画。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest admitted length is three, with two distinct cyclic neighbors at each vertex. All composite lengths, constant assignments of either sign, and the coupling zero are included.",
+        "correspondence": {
+          "conclusion": "For each bad assignment the proposed conclusion is existence of a real orthogonal matrix distinct from both the identity and its negative, commuting with the Laplacian and with the given diagonal potential.",
+          "correspondence": "Finite vertices Fin L index the same residues as the single cyclic factor. Real symmetry gives equality of the real and complex spectral tests used here. The two matrix commutation equations express precisely the shared property.",
+          "definitions": "In §§1 and 1.1, specialize the periodic grid to one cyclic factor, take a diagonal potential with entries in the Bernoulli support, and form the combinatorial Laplacian plus the potential scaled by the real coupling. Badness is the pointwise failure of the conjunction of spectrum simplicity and full support of every nonzero eigenvector.",
+          "hypotheses": "For every natural length greater than two, choose any real-valued vertex assignment whose entries are each minus one or one. Assume badness at every real coupling for that same assignment.",
+          "reviewer": "site-review-_Lo06J4vpBrM49kPg8HGqe8SjWRiu4lSe4nJNQs9rJ8",
+          "scope": "The question is registered in the one-dimensional binary setting with arbitrary length greater than two. Proposition 4.1 answers the prime-length case. The source authors ask the general converse and TrureTuring supplies the eight-cycle refutation.",
+          "source_statement": "In §1.1, p. 3, after Theorem 1.3, the authors ask: “Conversely, we also ask whether every bad potential shares a nontrivial symmetry with the laplacian.” The paragraph following the proof of Theorem 1.3 in §4, p. 8 restates the converse of Lemma 3.2."
+        },
+        "dependencies": "The frozen target imports Mathlib for the cycle graph, combinatorial Laplacian, diagonal matrices, characteristic polynomial roots and the real orthogonal group. The real-to-complex reading uses real symmetry of the Hamiltonian.",
+        "domains": "L is a positive integer greater than two, vertices are residues indexed by Fin L, entries and couplings are real, and the Hamiltonian eigenvalue and eigenvector tests use complex scalars. Symmetry is quantified over real square matrices only.",
+        "evidence": {
+          "audit_sha256": "ee58a6f493b6611365d0f806b00a33e21e98bd2842217153931f0dc488ceffd6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d792209172eae0cd4981ca70965a0fc6ceda47931acd3f4d5b18a1a61962b1ed"
+        },
+        "nonvacuity": "Constant binary potentials give a scalar shift of the cycle Laplacian, whose sine and cosine modes at the first nonzero frequency have a repeated eigenvalue for every admitted length. The badness premise is therefore realized within the quantified domain.",
+        "preparer": "site-publication-7bda57f630ecc90d70e5ecd015297ae18c964e97",
+        "reviewer": "site-review-_Lo06J4vpBrM49kPg8HGqe8SjWRiu4lSe4nJNQs9rJ8",
+        "source_sha256": "6e218aea42f5735691a7a77111dc06011166d2f8532636b06ca69c7556e1284f",
+        "target_digest": "e43ffe30499b4b4666a62dc879e236f1a57a0dc7b030399ea033416c9b505d42"
+      },
       "source": {
         "authors": [
           "Oluyinka Lindblad",
@@ -35,7 +59,7 @@
         "revision": "7bda57f630ecc90d70e5ecd015297ae18c964e97",
         "sha256": "6e218aea42f5735691a7a77111dc06011166d2f8532636b06ca69c7556e1284f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e43ffe30499b4b4666a62dc879e236f1a57a0dc7b030399ea033416c9b505d42"
     }
   }
