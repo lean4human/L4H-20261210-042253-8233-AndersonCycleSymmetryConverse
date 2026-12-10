@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $L>2$, let $\\Delta$ be the graph Laplacian of the cycle on $\\mathbb Z/L\\mathbb Z$.",
+      "id": "cycle-domain",
+      "lean_fragment": "∀ (L : ℕ), 2 < L → ∀ v : Fin L → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two neighbors of $j$ are $j-1$ and $j+1$ modulo $L$, so $(\\Delta z)(j)=2z(j)-z(j-1)-z(j+1)$.",
+      "id": "cycle-laplacian",
+      "lean_fragment": "(SimpleGraph.cycleGraph L).lapMatrix ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $v\\colon\\mathbb Z/L\\mathbb Z\\to\\{-1,1\\}$, write $V=\\operatorname{diag}(v)$",
+      "id": "binary-potential",
+      "lean_fragment": "(∀ j, v j = -1 ∨ v j = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and set $H_t=\\Delta+tV$ for $t\\in\\mathbb R$.",
+      "id": "hamiltonian",
+      "lean_fragment": "((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n        (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Lean target, simplicity means that each complex root of the characteristic polynomial has multiplicity one.",
+      "id": "simple-spectrum",
+      "lean_fragment": "∀ μ : ℂ,\n      ((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n        (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ))).charpoly.IsRoot μ →\n      ((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n        (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ))).charpoly.rootMultiplicity μ = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Eigenvectors are taken over $\\mathbb C$. Since $H_t$ is real symmetric, its eigenvalues are real and any complex eigenvector with a zero coordinate has a nonzero real or imaginary part that is a real eigenvector with the same zero coordinate.",
+      "id": "nonvanishing-eigenvectors",
+      "lean_fragment": "∀ (μ : ℂ) (z : Fin L → ℂ), z ≠ 0 → H *ᵥ z = μ • z → ∀ j, z j ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $V$ bad if, for every real $t$, the matrix $H_t$ has a repeated eigenvalue or has a nonzero eigenvector with a zero coordinate.",
+      "id": "badness",
+      "lean_fragment": "∀ t : ℝ, ¬ ((∀ μ : ℂ,\n      ((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n        (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ))).charpoly.IsRoot μ →\n      ((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n        (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ))).charpoly.rootMultiplicity μ = 1) ∧\n    LindbladGuerreroAnderson.nonvanishingEigenvectors ((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n      (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every bad $V$ admit a real orthogonal matrix $O$ with $O\\ne I$ and $O\\ne -I$ such that $O\\Delta=\\Delta O$ and $OV=VO$?",
+      "id": "shared-symmetry",
+      "lean_fragment": "∃ O : Matrix (Fin L) (Fin L) ℝ, O ∈ Matrix.orthogonalGroup (Fin L) ℝ ∧\n    O ≠ 1 ∧ O ≠ -1 ∧\n    O * (SimpleGraph.cycleGraph L).lapMatrix ℝ =\n      (SimpleGraph.cycleGraph L).lapMatrix ℝ * O ∧\n    O * Matrix.diagonal v = Matrix.diagonal v * O",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conversely, we also ask whether every bad potential shares a nontrivial symmetry with the laplacian.",
+      "id": "converse",
+      "lean_fragment": "LindbladGuerreroAnderson.bad v → LindbladGuerreroAnderson.sharedSymmetry v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7bda57f630ecc90d70e5ecd015297ae18c964e97",
+  "reading": {
+    "en": {
+      "contribution": "The formalization expresses the one-dimensional binary restriction through the cyclic graph Laplacian, a universal test over real couplings and existence of a shared real orthogonal matrix distinct from both scalar symmetries.",
+      "credit": "Oluyinka Lindblad and Ezra Guerrero pose the converse in arXiv:2512.00278v1 and prove a prime-cycle characterization in Proposition 4.1. The fixed TrureTuring declaration AndersonSymmetryConverseRefutation.result supplies the eight-cycle refutation.",
+      "motivation": "A necessary symmetry criterion would characterize the persistent spectral obstruction that the authors encounter for Bernoulli disorder. The prime-cycle reflection characterization provides a specific case with a complete answer.",
+      "statement": "For each integer $L>2$, let $\\Delta$ be the graph Laplacian of the cycle on $\\mathbb Z/L\\mathbb Z$. Let $v\\colon\\mathbb Z/L\\mathbb Z\\to\\{-1,1\\}$, write $V=\\operatorname{diag}(v)$, and set $H_t=\\Delta+tV$ for $t\\in\\mathbb R$.\n\nCall $V$ bad if, for every real $t$, the matrix $H_t$ has a repeated eigenvalue or has a nonzero eigenvector with a zero coordinate.\n\nDoes every bad $V$ admit a real orthogonal matrix $O$ with $O\\ne I$ and $O\\ne -I$ such that $O\\Delta=\\Delta O$ and $OV=VO$?",
+      "title": "Lindblad–Guerrero’s symmetry converse for binary Anderson potentials on cycles"
+    },
+    "zh": {
+      "contribution": "形式化把一维二值情形写成关于环图拉普拉斯矩阵的命题，对所有实耦合检验坏性，并要求存在同时与两个实矩阵交换且异于两个平凡标量对称性的实正交矩阵。",
+      "credit": "Oluyinka Lindblad 与 Ezra Guerrero 在 arXiv:2512.00278v1 提出逆向问题，并在命题 4.1 证明素数长度情形。TrureTuring 的固定声明 AndersonSymmetryConverseRefutation.result 给出八环反例。",
+      "motivation": "这一逆命题询问对称性能否解释 Bernoulli 势中在所有耦合下持续发生的谱条件失败。原文的素数长度刻画提供了一个已经完整回答的情形。",
+      "statement": "对每个整数 $L>2$，令 $\\Delta$ 为顶点集 $\\mathbb Z/L\\mathbb Z$ 上环图的图拉普拉斯矩阵。取势函数 $v\\colon\\mathbb Z/L\\mathbb Z\\to\\{-1,1\\}$，记 $V=\\operatorname{diag}(v)$，并对 $t\\in\\mathbb R$ 定义 $H_t=\\Delta+tV$。\n\n若对每个实数 $t$，矩阵 $H_t$ 都有重特征值或存在至少一个坐标为零的非零特征向量，则称 $V$ 为坏势。\n\n每个坏势 $V$ 是否都存在一个实正交矩阵 $O$，满足 $O\\ne I$、$O\\ne -I$、$O\\Delta=\\Delta O$ 和 $OV=VO$？",
+      "title": "Lindblad–Guerrero 关于环图上二值 Anderson 势的对称性逆命题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042253-8233-AndersonCycleSymmetryConverse",
+  "review_scope": {
+    "boundary_cases": "The smallest admitted length is three, with two distinct cyclic neighbors at each vertex. All composite lengths, constant assignments of either sign, and the coupling zero are included.",
+    "correspondence": {
+      "conclusion": "For each bad assignment the proposed conclusion is existence of a real orthogonal matrix distinct from both the identity and its negative, commuting with the Laplacian and with the given diagonal potential.",
+      "correspondence": "Finite vertices Fin L index the same residues as the single cyclic factor. Real symmetry gives equality of the real and complex spectral tests used here. The two matrix commutation equations express precisely the shared property.",
+      "definitions": "In §§1 and 1.1, specialize the periodic grid to one cyclic factor, take a diagonal potential with entries in the Bernoulli support, and form the combinatorial Laplacian plus the potential scaled by the real coupling. Badness is the pointwise failure of the conjunction of spectrum simplicity and full support of every nonzero eigenvector.",
+      "hypotheses": "For every natural length greater than two, choose any real-valued vertex assignment whose entries are each minus one or one. Assume badness at every real coupling for that same assignment.",
+      "reviewer": "site-review-_Lo06J4vpBrM49kPg8HGqe8SjWRiu4lSe4nJNQs9rJ8",
+      "scope": "The question is registered in the one-dimensional binary setting with arbitrary length greater than two. Proposition 4.1 answers the prime-length case. The source authors ask the general converse and TrureTuring supplies the eight-cycle refutation.",
+      "source_statement": "In §1.1, p. 3, after Theorem 1.3, the authors ask: “Conversely, we also ask whether every bad potential shares a nontrivial symmetry with the laplacian.” The paragraph following the proof of Theorem 1.3 in §4, p. 8 restates the converse of Lemma 3.2."
+    },
+    "dependencies": "The frozen target imports Mathlib for the cycle graph, combinatorial Laplacian, diagonal matrices, characteristic polynomial roots and the real orthogonal group. The real-to-complex reading uses real symmetry of the Hamiltonian.",
+    "domains": "L is a positive integer greater than two, vertices are residues indexed by Fin L, entries and couplings are real, and the Hamiltonian eigenvalue and eigenvector tests use complex scalars. Symmetry is quantified over real square matrices only.",
+    "nonvacuity": "Constant binary potentials give a scalar shift of the cycle Laplacian, whose sine and cosine modes at the first nonzero frequency have a repeated eigenvalue for every admitted length. The badness premise is therefore realized within the quantified domain.",
+    "preparer": "site-publication-7bda57f630ecc90d70e5ecd015297ae18c964e97",
+    "reviewer": "site-review-_Lo06J4vpBrM49kPg8HGqe8SjWRiu4lSe4nJNQs9rJ8",
+    "source_sha256": "6e218aea42f5735691a7a77111dc06011166d2f8532636b06ca69c7556e1284f",
+    "target_digest": "e43ffe30499b4b4666a62dc879e236f1a57a0dc7b030399ea033416c9b505d42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oluyinka Lindblad",
+      "Ezra Guerrero"
+    ],
+    "locator": "§1.1, p. 3, second sentence of the first paragraph after Theorem 1.3. Restated in §4, p. 8, paragraph after the proof of Theorem 1.3, as the converse of Lemma 3.2.",
+    "path": "README.md",
+    "prior_credit": "Lindblad and Guerrero prove sufficient symmetry conditions in Lemma 3.2 and characterize bad binary potentials on prime cycles in Proposition 4.1. They leave the general converse open in v1. TrureTuring refutes the binary cycle implication with the potential $(1,1,1,1,-1,1,-1,-1)$ on the eight-cycle in D5.S3.Combinatorics.Graph.AndersonSymmetryConverseRefutation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "7bda57f630ecc90d70e5ecd015297ae18c964e97",
+    "sha256": "6e218aea42f5735691a7a77111dc06011166d2f8532636b06ca69c7556e1284f"
+  },
+  "source_digest": "6e218aea42f5735691a7a77111dc06011166d2f8532636b06ca69c7556e1284f",
+  "sources": {
+    "README.md": {
+      "sha256": "6e218aea42f5735691a7a77111dc06011166d2f8532636b06ca69c7556e1284f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\ndef LindbladGuerreroAnderson.nonvanishingEigenvectors {L : ℕ}\n    (H : Matrix (Fin L) (Fin L) ℂ) : Prop :=\n  ∀ (μ : ℂ) (z : Fin L → ℂ), z ≠ 0 → H *ᵥ z = μ • z → ∀ j, z j ≠ 0\n\ndef LindbladGuerreroAnderson.bad {L : ℕ} (v : Fin L → ℝ) : Prop :=\n  ∀ t : ℝ, ¬ ((∀ μ : ℂ,\n      ((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n        (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ))).charpoly.IsRoot μ →\n      ((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n        (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ))).charpoly.rootMultiplicity μ = 1) ∧\n    LindbladGuerreroAnderson.nonvanishingEigenvectors ((SimpleGraph.cycleGraph L).lapMatrix ℂ +\n      (t : ℂ) • Matrix.diagonal (fun j => (v j : ℂ))))\n\ndef LindbladGuerreroAnderson.sharedSymmetry {L : ℕ} (v : Fin L → ℝ) : Prop :=\n  ∃ O : Matrix (Fin L) (Fin L) ℝ, O ∈ Matrix.orthogonalGroup (Fin L) ℝ ∧\n    O ≠ 1 ∧ O ≠ -1 ∧\n    O * (SimpleGraph.cycleGraph L).lapMatrix ℝ =\n      (SimpleGraph.cycleGraph L).lapMatrix ℝ * O ∧\n    O * Matrix.diagonal v = Matrix.diagonal v * O\n\ndef wishpool_target_prop : Prop :=\n  ∀ (L : ℕ), 2 < L → ∀ v : Fin L → ℝ,\n    (∀ j, v j = -1 ∨ v j = 1) →\n    LindbladGuerreroAnderson.bad v → LindbladGuerreroAnderson.sharedSymmetry v\n",
+    "state": "preparing",
+    "target_digest": "e43ffe30499b4b4666a62dc879e236f1a57a0dc7b030399ea033416c9b505d42"
+  },
+  "target_id": "proposition"
+}
