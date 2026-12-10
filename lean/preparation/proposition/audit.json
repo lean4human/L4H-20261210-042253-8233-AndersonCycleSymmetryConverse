@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length three is included and has two distinct neighbors at each vertex. Composite lengths remain in scope.",
+      "clause": "cycle-domain",
+      "conclusion": "The badness implication is required for every admitted cycle and every binary assignment on it.",
+      "definitions": "For positive L, the representatives in Fin L give the usual residue indexing of the cyclic group of order L.",
+      "dependencies": "Mathlib supplies Fin L and SimpleGraph.cycleGraph L for the finite periodic vertex set and adjacency.",
+      "hypotheses": "The strict inequality excludes lengths zero, one and two and permits every length greater than two.",
+      "nonvacuity": "The length-three cycle and its constant positive assignment satisfy the domain and range restrictions.",
+      "quantifiers": "Length is universally quantified before the vertex assignment, which is chosen separately for each cycle.",
+      "scope_and_credit": "The periodic grid in §1, p. 2 is specialized to one dimension. The two authors retain credit for the general question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangular cycle still has two different neighbors at each vertex, including wraparound from residue zero.",
+      "clause": "cycle-laplacian",
+      "conclusion": "The Hamiltonian uses the complex Laplacian and the commutation test uses the same Laplacian entries over the reals.",
+      "definitions": "The combinatorial Laplacian equals degree minus adjacency, so each row applies the two neighbor differences given in §1.",
+      "dependencies": "SimpleGraph.cycleGraph and lapMatrix give the underlying graph and its degree-minus-adjacency matrix.",
+      "hypotheses": "For L greater than two, the two modular neighbors are distinct and the cycle has degree two.",
+      "nonvacuity": "The formula acts on all vertex vectors, and sends the all-ones vector to zero on every admitted cycle.",
+      "quantifiers": "The neighbor rule holds for every vertex of each admitted cycle and for every vector on its vertex set.",
+      "scope_and_credit": "This is the cyclic case of the periodic graph and neighbor-sum Hamiltonian in §1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both constant sign configurations belong to the range, and no sign is required to occur at a particular vertex.",
+      "clause": "binary-potential",
+      "conclusion": "The same fixed assignment supplies the potential in both the Hamiltonian and the commutation equation.",
+      "definitions": "V is the diagonal matrix built from the real-valued v, with zero off-diagonal entries.",
+      "dependencies": "Matrix.diagonal constructs the required potential and the complex cast only changes the scalar field.",
+      "hypotheses": "Each vertex entry is either minus one or one, and the allowed choices include constant and mixed assignments.",
+      "nonvacuity": "Setting v identically to one is an allowed assignment for every length admitted by the target.",
+      "quantifiers": "The target ranges over every assignment subject to the requirement that its entry at each vertex is one of the two values.",
+      "scope_and_credit": "The two allowed values are the support used in §1.1 and §4. The frozen question concerns each assignment individually.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero coupling the expression reduces to the cycle Laplacian. Negative and positive real couplings also occur.",
+      "clause": "hamiltonian",
+      "conclusion": "The identical Hamiltonian expression is used for both the eigenvalue and eigenvector tests.",
+      "definitions": "The matrix expression adds the combinatorial Laplacian to the diagonal potential scaled by t after embedding the real entries in the complex numbers.",
+      "dependencies": "The expression uses Mathlib matrix addition, scalar multiplication, diagonal matrices and the real-to-complex coercion.",
+      "hypotheses": "The cycle length and binary potential supply the input matrices and both are real symmetric.",
+      "nonvacuity": "For every admitted t the expression is a square matrix on the same finite vertex set.",
+      "quantifiers": "The family is indexed by every real t while the graph and the diagonal entries remain fixed.",
+      "scope_and_credit": "The operator is the one in §§1 and 1.1 and the Lean target uses its real entries inside complex matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test also applies at t equal to zero, where the cyclic Laplacian has repeated eigenvalues.",
+      "clause": "simple-spectrum",
+      "conclusion": "The first conjunct says every eigenvalue is simple, and its failure is a repeated eigenvalue.",
+      "definitions": "Root multiplicity one is algebraic simplicity of the corresponding eigenvalue of the Hamiltonian.",
+      "dependencies": "Mathlib charpoly, IsRoot and rootMultiplicity give the algebraic encoding of the spectral condition.",
+      "hypotheses": "The root antecedent limits the multiplicity test to eigenvalues. The real symmetric input has only real eigenvalues.",
+      "nonvacuity": "The constant vector is an eigenvector at t equal to zero, so the characteristic polynomial has a root there.",
+      "quantifiers": "At each coupling the predicate tests every complex μ that is a root of the Hamiltonian characteristic polynomial.",
+      "scope_and_credit": "The encoding makes condition (a) in §1, p. 2 explicit for the Hamiltonian of Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Testing all eigenvectors covers every vector in an eigenspace and does not depend on an eigenbasis or on the vector normalization.",
+      "clause": "nonvanishing-eigenvectors",
+      "conclusion": "Both real and imaginary parts have a zero at the same vertex, and at least one part is a nonzero real eigenvector. Real eigenvectors also embed as complex eigenvectors.",
+      "definitions": "The matrix-vector equation expresses the eigenvector relation, and the vector inequality excludes the zero vector.",
+      "dependencies": "Mathlib matrix-vector multiplication, scalar multiplication and the real symmetry of the Hamiltonian establish the interpretation.",
+      "hypotheses": "For a real symmetric H the eigenvalue of a complex eigenvector is real. Its real and imaginary parts solve the same real eigenvector equation.",
+      "nonvacuity": "At zero coupling the all-ones vector is a nonzero eigenvector with nonzero entries on every admitted cycle.",
+      "quantifiers": "At each coupling every scalar and every eigenvector are considered, and every coordinate of such a vector must be nonzero.",
+      "scope_and_credit": "The second test corresponds to condition (b) in §1 under the real-vector convention of §1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative couplings are part of the condition, and it permits both spectral tests to fail at a coupling.",
+      "clause": "badness",
+      "conclusion": "Classically the failure of the conjunction amounts to a repeated eigenvalue or a nonzero eigenvector with a zero coordinate.",
+      "definitions": "The matrix is bad precisely when there is no real coupling where both spectral tests hold simultaneously.",
+      "dependencies": "The definition combines the characteristic-polynomial test with nonvanishingEigenvectors using universal quantification and negation.",
+      "hypotheses": "The same v is used at every coupling, with the real-to-complex embedding applied to the fixed diagonal entries.",
+      "nonvacuity": "Constant binary potentials preserve the cycle Laplacian multiplicities at every coupling by shifting every eigenvalue equally.",
+      "quantifiers": "The universal quantifier over real t is outside the negation of the conjunction. The failing test can depend on t.",
+      "scope_and_credit": "Definition 1.1 on p. 2 supplies this badness condition. The paper uses it in both formulations of the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shared orthogonal witness may be a permutation or a non-permutation matrix. The two scalar orthogonal matrices are excluded at all lengths.",
+      "clause": "shared-symmetry",
+      "conclusion": "The two equalities require ordinary matrix commutation with the cycle Laplacian and the diagonal potential, respectively.",
+      "definitions": "Membership in Matrix.orthogonalGroup states real orthogonality. The matrix literals 1 and -1 are the identity and its negative.",
+      "dependencies": "Mathlib real square matrices, matrix multiplication and the orthogonal group implement the two simultaneous commutator conditions.",
+      "hypotheses": "The assertion concerns the already fixed graph and potential, with both scalar orthogonal matrices excluded from the witnesses.",
+      "nonvacuity": "A one-step rotation of the cycle witnesses the shared-symmetry predicate for constant v at every length greater than two.",
+      "quantifiers": "One existentially quantified real matrix is chosen for each bad v and the same matrix must satisfy both equations.",
+      "scope_and_credit": "Section 1.1 defines shared symmetries as orthogonal matrices commuting with both inputs. Each sufficient branch of Lemma 3.2 excludes the scalar symmetries and adds a branch-specific condition. The question on p. 3 asks for a nonscalar shared real orthogonal matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime and composite lengths are both admitted. A binary counterexample at any admitted length suffices to refute this assertion.",
+      "clause": "converse",
+      "conclusion": "The target asserts badness implies shared symmetry, matching the positive assertion asked about in the source.",
+      "definitions": "The antecedent is Definition 1.1 badness and the consequent is the existence of a shared nontrivial real orthogonal symmetry.",
+      "dependencies": "The proposition refers to the two prior local definitions and imports Mathlib independently of any disproof.",
+      "hypotheses": "Length greater than two, the binary range and badness are the three successive hypotheses of the frozen target.",
+      "nonvacuity": "The source footnote on p. 8 gives the constant identity potential as an explicit case with persistent degeneracy.",
+      "quantifiers": "The implication applies universally across admitted lengths and binary assignments. The existential witness appears in its consequent.",
+      "scope_and_credit": "Lindblad and Guerrero ask the converse on p. 3 and restate it on p. 8. Their Proposition 4.1 covers prime lengths and the fixed TrureTuring result refutes the registered assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d792209172eae0cd4981ca70965a0fc6ceda47931acd3f4d5b18a1a61962b1ed",
+  "repository": "lean4human/L4H-20261210-042253-8233-AndersonCycleSymmetryConverse",
+  "reviewer_operation": "site-review-_Lo06J4vpBrM49kPg8HGqe8SjWRiu4lSe4nJNQs9rJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specializes the periodic grid of §1 to one factor and takes the Bernoulli support in §§1.1 and 4 as the pointwise binary range. The clauses cover every admitted length, the cyclic Laplacian and potential, the family at every real coupling, each spectral condition, badness by failure of their conjunction, and the existential conclusion with both exclusions and commutation equations. The implication is the question on p. 3, restated on p. 8. Proposition 4.1 treats prime lengths and the separate cited refutation applies to the full frozen binary cycle proposition by an eight-cycle witness.",
+  "source_digest": "6e218aea42f5735691a7a77111dc06011166d2f8532636b06ca69c7556e1284f",
+  "target_id": "proposition"
+}
